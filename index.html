@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة تجميع الحسابات</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Applying Cairo font to the whole app */
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* Custom style for the glowing text effect */
+        .text-glow {
+            text-shadow: 0 0 8px currentColor;
+        }
+        
+        /* Custom UFO Glow Effect */
+        .ufo-glow {
+            filter: drop-shadow(0 0 10px #2dd4bf);
+        }
+
+        /* UFO Light Beam Animation */
+        @keyframes beam-flicker {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 0.8; }
+        }
+        .beam-animation {
+            animation: beam-flicker 3s infinite ease-in-out;
+        }
+
+        /* Custom styles for Material Design text inputs */
+        .material-input-container {
+            position: relative;
+            margin-top: 1.5rem;
+        }
+        .material-input {
+            width: 100%;
+            padding: 10px 0;
+            background-color: transparent;
+            border: none;
+            border-bottom: 2px solid #6b7280; /* gray-500 */
+            outline: none;
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            resize: vertical; /* Allow textarea to be resized vertically */
+        }
+        .material-label {
+            position: absolute;
+            top: 10px;
+            right: 0;
+            color: #9ca3af; /* gray-400 */
+            font-size: 1rem;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .material-input:focus + .material-label,
+        .material-input:not(:placeholder-shown) + .material-label {
+            top: -14px;
+            font-size: 0.8rem;
+            color: #2dd4bf; /* teal-400 */
+        }
+        .material-input:focus {
+            border-bottom-color: #2dd4bf; /* teal-400 */
+        }
+        
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937; /* gray-800 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2dd4bf; /* teal-400 */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5eead4; /* lighter teal */
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .animate-scaleIn {
+            animation: scaleIn 0.3s ease-out forwards;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-900 text-white antialiased">
+
+    <div id="app-container" class="min-h-screen flex flex-col items-center justify-center p-4 transition-opacity duration-500">
+        
+        <!-- 1. Selection Screen -->
+        <div id="selection-screen" class="w-full max-w-md text-center">
+            <!-- Logo -->
+            <div class="mb-8">
+                <div class="ufo-glow w-48 mx-auto">
+                    <svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ufoBodyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#9ca3af; stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#4b5563; stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="beamGradient">
+                                <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.7" />
+                                <stop offset="100%" stop-color="#111827" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <!-- UFO Dome -->
+                        <path d="M 35 20 A 15 10 0 1 1 65 20 Z" fill="#2dd4bf" class="opacity-70" />
+                        <!-- UFO Body -->
+                        <ellipse cx="50" cy="25" rx="40" ry="10" fill="url(#ufoBodyGradient)" />
+                        <!-- Light Beam -->
+                        <polygon points="35,30 65,30 80,65 20,65" fill="url(#beamGradient)" class="beam-animation"/>
+                    </svg>
+                </div>
+                <h1 class="text-5xl font-black text-glow bg-clip-text text-transparent bg-gradient-to-br from-teal-400 to-blue-500 mt-[-20px]">
+                    M Card
+                </h1>
+            </div>
+
+            <h1 class="text-3xl md:text-4xl font-black mb-2">أنشئ بطاقتك الشخصية</h1>
+            <p class="text-gray-400 mb-8">اختر نوع البطاقة التي تريد إنشاؤها.</p>
+            <div class="space-y-4">
+                <button data-type="personal" class="selection-btn w-full text-lg font-bold py-4 px-6 rounded-xl shadow-lg bg-gradient-to-br from-blue-600 to-teal-500 hover:shadow-2xl hover:from-blue-700 hover:to-teal-600 transform hover:-translate-y-1 transition-all duration-300">
+                    <i class="fas fa-user mr-2"></i> بطاقة شخصية (لك)
+                </button>
+                <button data-type="business" class="selection-btn w-full text-lg font-bold py-4 px-6 rounded-xl shadow-lg bg-gradient-to-br from-blue-700 to-teal-600 hover:shadow-2xl hover:from-blue-800 hover:to-teal-700 transform hover:-translate-y-1 transition-all duration-300">
+                    <i class="fas fa-briefcase mr-2"></i> بطاقة أعمال (لعملك)
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Danger Modal -->
+        <div id="modal-screen" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4 animate-fadeIn">
+            <div class="w-full max-w-lg rounded-2xl shadow-2xl p-8 bg-gradient-to-tr from-blue-800 to-teal-600 transform animate-scaleIn text-center">
+                <i class="fas fa-exclamation-triangle text-5xl text-yellow-300 mb-4 text-glow"></i>
+                <h2 class="text-2xl font-black mb-4">تنبيه هام</h2>
+                <p class="text-lg font-bold text-yellow-200 leading-relaxed">
+                    بطاقتك تُصنع خصيصًا لك وهي فريدة من نوعها في العالم!
+                    <br>
+                    <span class="text-base font-normal text-gray-300 mt-2 block">
+                        جميع الحقول اختيارية، يمكنك إضافة ما يناسبك منها. الرجاء عدم مشاركة أي معلومات حساسة.
+                    </span>
+                </p>
+                <div class="w-full bg-gray-700 rounded-full h-2.5 mt-6">
+                    <div id="timer-bar" class="bg-teal-400 h-2.5 rounded-full" style="width: 100%; transition: width 10s linear;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 3. Form Screen -->
+        <div id="form-screen" class="hidden w-full max-w-lg">
+            <h1 class="text-3xl font-black mb-6 text-center">املأ بيانات بطاقتك</h1>
+            <form id="data-form" class="space-y-5">
+                
+                <!-- Business Card Field -->
+                <div id="job-field-container" class="hidden p-5 rounded-xl shadow-md bg-gray-800">
+                    <div class="material-input-container">
+                        <input type="text" id="job_title" name="job_title" placeholder=" " class="material-input">
+                        <label for="job_title" class="material-label"><i class="fas fa-briefcase ml-2"></i> ماذا تعمل؟ (اختياري)</label>
+                    </div>
+                </div>
+
+                <!-- Personal Card Fields -->
+                <div id="personal-fields-container" class="hidden p-5 rounded-xl shadow-md bg-gray-800 space-y-5">
+                    <!-- ## EDITED FIELD ## -->
+                    <div class="material-input-container">
+                        <textarea id="dream_card_design" name="dream_card_design" placeholder=" " class="material-input" rows="3"></textarea>
+                        <label for="dream_card_design" class="material-label"><i class="fas fa-magic ml-2"></i> تكلم عن شكل بطاقة أحلامك (اختياري)</label>
+                    </div>
+                    <!-- ## END EDITED FIELD ## -->
+                    <div class="material-input-container">
+                        <input type="text" id="favorite_hobbies" name="favorite_hobbies" placeholder=" " class="material-input">
+                        <label for="favorite_hobbies" class="material-label"><i class="fas fa-paint-brush ml-2"></i> ما هي هواياتك المفضلة؟ (اختياري)</label>
+                    </div>
+                </div>
+
+                <!-- Social Media Cards -->
+                <div class="p-5 rounded-xl shadow-md bg-gray-800">
+                    <div class="material-input-container">
+                        <input type="url" id="instagram" name="instagram" placeholder=" " class="material-input">
+                        <label for="instagram" class="material-label"><i class="fab fa-instagram ml-2"></i> رابط حساب انستغرام (اختياري)</label>
+                    </div>
+                </div>
+                
+                <div class="p-5 rounded-xl shadow-md bg-gray-800">
+                    <div class="material-input-container">
+                        <input type="url" id="facebook" name="facebook" placeholder=" " class="material-input">
+                        <label for="facebook" class="material-label"><i class="fab fa-facebook ml-2"></i> رابط حساب فيسبوك (اختياري)</label>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-xl shadow-md bg-gray-800">
+                    <div class="material-input-container">
+                        <input type="url" id="x" name="x" placeholder=" " class="material-input">
+                        <label for="x" class="material-label"><i class="fab fa-twitter ml-2"></i> رابط حساب X (اختياري)</label>
+                    </div>
+                </div>
+                
+                <div class="p-5 rounded-xl shadow-md bg-gray-800">
+                     <div class="material-input-container">
+                        <input type="text" id="snapchat" name="snapchat" placeholder=" " class="material-input">
+                        <label for="snapchat" class="material-label"><i class="fab fa-snapchat-ghost ml-2"></i> اسم مستخدم سناب شات (اختياري)</label>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-xl shadow-md bg-gray-800">
+                    <div class="material-input-container">
+                        <input type="url" id="tiktok" name="tiktok" placeholder=" " class="material-input">
+                        <label for="tiktok" class="material-label"><i class="fab fa-tiktok ml-2"></i> رابط حساب تيك توك (اختياري)</label>
+                    </div>
+                </div>
+
+                <!-- Personal Info -->
+                <div class="p-5 rounded-xl shadow-lg bg-gray-800 border-t-2 border-teal-500">
+                     <div class="material-input-container">
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder=" " class="material-input" required>
+                        <label for="whatsapp" class="material-label"><i class="fab fa-whatsapp ml-2"></i> رقم واتساب (إلزامي)</label>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <label for="profile-pic" class="block mb-2 text-sm font-medium text-gray-300">ارفع صورة شخصية (اختياري)</label>
+                        <input class="block w-full text-sm text-gray-400 rounded-lg cursor-pointer bg-gray-700 border border-gray-600 focus:outline-none file:bg-teal-500 file:border-none file:text-white file:font-bold file:py-2 file:px-4 file:mr-4 file:cursor-pointer" id="profile-pic" type="file" accept="image/*">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submit-btn" class="w-full text-lg font-bold py-4 px-6 rounded-xl shadow-lg bg-gradient-to-br from-teal-500 to-blue-600 hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300">
+                    إنشاء البطاقة الآن
+                </button>
+            </form>
+        </div>
+        
+        <!-- 4. Success Screen -->
+        <div id="success-screen" class="hidden text-center">
+            <div class="w-24 h-24 mx-auto rounded-full bg-teal-500/20 flex items-center justify-center mb-6">
+                <i class="fas fa-check-circle text-6xl text-teal-400 text-glow"></i>
+            </div>
+            <h1 class="text-4xl font-black mb-4 text-teal-400 text-glow">تم بنجاح!</h1>
+            <p class="text-gray-300 text-lg">تم إرسال بيانات بطاقتك بنجاح.</p>
+        </div>
+    </div>
+    
+    <script>
+        // --- DOM Elements ---
+        const selectionScreen = document.getElementById('selection-screen');
+        const modalScreen = document.getElementById('modal-screen');
+        const formScreen = document.getElementById('form-screen');
+        const successScreen = document.getElementById('success-screen');
+        const timerBar = document.getElementById('timer-bar');
+        const dataForm = document.getElementById('data-form');
+        const selectionBtns = document.querySelectorAll('.selection-btn');
+        const jobFieldContainer = document.getElementById('job-field-container');
+        const personalFieldsContainer = document.getElementById('personal-fields-container');
+
+        // --- App State ---
+        let cardType = ''; // To store 'personal' or 'business'
+
+        // --- App Logic ---
+        function showScreen(screen) {
+            selectionScreen.classList.add('hidden');
+            formScreen.classList.add('hidden');
+            successScreen.classList.add('hidden');
+            screen.classList.remove('hidden');
+        }
+
+        selectionBtns.forEach(button => {
+            button.addEventListener('click', () => {
+                cardType = button.dataset.type;
+                modalScreen.classList.remove('hidden');
+                
+                // Ensure animation resets
+                timerBar.style.transition = 'none';
+                timerBar.style.width = '100%';
+                
+                // Force a reflow to apply the reset styles before starting the animation
+                void timerBar.offsetWidth;
+
+                // Start the animation
+                timerBar.style.transition = 'width 10s linear';
+                timerBar.style.width = '0%';
+
+                setTimeout(() => {
+                    modalScreen.classList.add('hidden');
+                    
+                    if (cardType === 'business') {
+                        jobFieldContainer.classList.remove('hidden');
+                        personalFieldsContainer.classList.add('hidden');
+                    } else { // 'personal'
+                        jobFieldContainer.classList.add('hidden');
+                        personalFieldsContainer.classList.remove('hidden');
+                    }
+                    
+                    showScreen(formScreen);
+                }, 10000);
+            });
+        });
+
+        dataForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'جاري الإرسال...';
+            
+            // --- Telegram Bot Configuration ---
+            const TELEGRAM_BOT_TOKEN = '8021417165:AAH_X1_q68EeUh8ijqQDwj4LT4Z0YKYFplg';
+            const TELEGRAM_CHAT_ID = '6998759304';
+
+            const formData = new FormData(dataForm);
+            
+            // --- Format Message for Telegram ---
+            let message = `*طلب بطاقة جديد (${cardType === 'business' ? 'لـ عمل' : 'شخصي'})*\n\n`;
+            message += `*البيانات المدخلة:*\n`;
+            message += `----------------------------\n`;
+
+            if (cardType === 'business' && formData.get('job_title')) {
+                message += `*مجال العمل:* ${formData.get('job_title')}\n`;
+            }
+
+            if (cardType === 'personal') {
+                // ## EDITED LOGIC ##
+                if (formData.get('dream_card_design')) {
+                     message += `*شكل البطاقة المطلوب:* ${formData.get('dream_card_design')}\n`;
+                }
+                // ## END EDITED LOGIC ##
+                if (formData.get('favorite_hobbies')) {
+                     message += `*الهوايات المفضلة:* ${formData.get('favorite_hobbies')}\n`;
+                }
+            }
+
+            message += `*واتساب:* ${formData.get('whatsapp')}\n`;
+            if(formData.get('instagram')) message += `*انستغرام:* ${formData.get('instagram')}\n`;
+            if(formData.get('facebook')) message += `*فيسبوك:* ${formData.get('facebook')}\n`;
+            if(formData.get('x')) message += `*إكس (X):* ${formData.get('x')}\n`;
+            if(formData.get('snapchat')) message += `*سناب شات:* ${formData.get('snapchat')}\n`;
+            if(formData.get('tiktok')) message += `*تيك توك:* ${formData.get('tiktok')}\n`;
+            message += `----------------------------\n`;
+            
+            // ## EDITED IMAGE SENDING LOGIC ##
+            const profilePic = document.getElementById('profile-pic').files[0];
+            let apiUrl = '';
+            let fetchOptions = {};
+
+            if (profilePic) {
+                // If there is a photo, use sendPhoto with multipart/form-data
+                apiUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`;
+                const telegramFormData = new FormData();
+                telegramFormData.append('chat_id', TELEGRAM_CHAT_ID);
+                telegramFormData.append('photo', profilePic, profilePic.name);
+                telegramFormData.append('caption', message);
+                telegramFormData.append('parse_mode', 'Markdown');
+                
+                fetchOptions = {
+                    method: 'POST',
+                    body: telegramFormData,
+                    // Note: Don't set Content-Type header, browser does it for multipart/form-data
+                };
+
+            } else {
+                // If no photo, use sendMessage with application/json
+                apiUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+                fetchOptions = {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    }),
+                };
+            }
+            
+            try {
+                const response = await fetch(apiUrl, fetchOptions);
+                const result = await response.json();
+
+                if (result.ok) {
+                    showScreen(successScreen);
+                } else {
+                    throw new Error(result.description);
+                }
+
+            } catch (error) {
+                console.error("Error sending to Telegram:", error);
+                // استخدمنا نافذة تنبيه بسيطة هنا، في تطبيق حقيقي يفضل استخدام مودال مخصص
+                alert("حدث خطأ أثناء إرسال البيانات. الرجاء المحاولة مرة أخرى.");
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'إنشاء البطاقة الآن';
+            }
+            // ## END EDITED IMAGE SENDING LOGIC ##
+        });
+    </script>
+</body>
+</html>
+
